@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CityCare Hospital – Book a Doctor Appointment</title>
+  <meta name="description" content="View doctors, check hospital services and book an appointment online at CityCare Hospital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="CityCare Hospital home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>CityCare Hospital</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointments">My appointments</a>
+        <a href="#contact">Contact</a>
+        <a href="#book" class="btn btn-small">Book appointment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>See the right doctor this week, not next month.</h1>
+          <p class="lead">Pick a department, choose a doctor and reserve a time in under a minute. No calls, no queues at the desk.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn">Book an appointment</a>
+            <a href="#doctors" class="btn btn-ghost">Find a doctor</a>
+          </div>
+          <dl class="facts">
+            <div><dt>Doctors</dt><dd id="factDoctors">10</dd></div>
+            <div><dt>Departments</dt><dd id="factDepts">8</dd></div>
+            <div><dt>OPD hours</dt><dd>9 am – 5 pm</dd></div>
+          </dl>
+        </div>
+
+        <aside class="slots-panel" aria-labelledby="nextTitle">
+          <h2 id="nextTitle">Next open slots</h2>
+          <p class="panel-note">Select a slot to start booking.</p>
+          <ul id="nextSlots" class="next-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Services we offer</h2>
+          <p>Choose a department to see its doctors and book directly.</p>
+        </div>
+        <div id="serviceGrid" class="service-grid"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="doctors">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Our doctors</h2>
+          <p>Search by name or filter by department.</p>
+        </div>
+        <div class="filters">
+          <label class="field">
+            <span>Search doctors</span>
+            <input type="search" id="doctorSearch" placeholder="Name or specialty">
+          </label>
+          <label class="field">
+            <span>Department</span>
+            <select id="doctorFilter"><option value="">All departments</option></select>
+          </label>
+        </div>
+        <p id="doctorCount" class="count" aria-live="polite"></p>
+        <div id="doctorGrid" class="doctor-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Book an appointment</h2>
+          <p>Fill in the details below. You will get a booking reference on the next screen.</p>
+        </div>
+
+        <div class="book-grid">
+          <form id="bookingForm" novalidate>
+            <fieldset>
+              <legend>1. Choose doctor and time</legend>
+              <div class="row">
+                <label class="field">
+                  <span>Department</span>
+                  <select id="department" required><option value="">Select department</option></select>
+                  <small class="error" id="departmentError"></small>
+                </label>
+                <label class="field">
+                  <span>Doctor</span>
+                  <select id="doctor" required disabled><option value="">Select department first</option></select>
+                  <small class="error" id="doctorError"></small>
+                </label>
+              </div>
+              <label class="field">
+                <span>Date</span>
+                <input type="date" id="date" required>
+                <small class="hint" id="dateHint">Appointments open for the next 30 days.</small>
+                <small class="error" id="dateError"></small>
+              </label>
+              <div class="field">
+                <span id="slotLabel">Time</span>
+                <div id="slotGrid" class="slot-grid" role="radiogroup" aria-labelledby="slotLabel">
+                  <p class="empty">Select a doctor and date to see available times.</p>
+                </div>
+                <small class="error" id="timeError"></small>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Patient details</legend>
+              <div class="row">
+                <label class="field">
+                  <span>Full name</span>
+                  <input type="text" id="name" autocomplete="name" required>
+                  <small class="error" id="nameError"></small>
+                </label>
+                <label class="field">
+                  <span>Mobile number</span>
+                  <input type="tel" id="phone" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number" required>
+                  <small class="error" id="phoneError"></small>
+                </label>
+              </div>
+              <div class="row">
+                <label class="field">
+                  <span>Email (optional)</span>
+                  <input type="email" id="email" autocomplete="email">
+                  <small class="error" id="emailError"></small>
+                </label>
+                <label class="field">
+                  <span>Age</span>
+                  <input type="number" id="age" min="0" max="120" required>
+                  <small class="error" id="ageError"></small>
+                </label>
+              </div>
+              <label class="field">
+                <span>Reason for visit (optional)</span>
+                <textarea id="reason" rows="3" maxlength="300" placeholder="Briefly describe your symptoms or concern"></textarea>
+              </label>
+            </fieldset>
+
+            <button type="submit" class="btn btn-wide">Confirm appointment</button>
+          </form>
+
+          <aside class="summary" aria-labelledby="sumTitle">
+            <h3 id="sumTitle">Your booking</h3>
+            <dl>
+              <div><dt>Doctor</dt><dd id="sumDoctor">Not selected</dd></div>
+              <div><dt>Department</dt><dd id="sumDept">Not selected</dd></div>
+              <div><dt>Date</dt><dd id="sumDate">Not selected</dd></div>
+              <div><dt>Time</dt><dd id="sumTime">Not selected</dd></div>
+              <div class="fee"><dt>Consultation fee</dt><dd id="sumFee">–</dd></div>
+            </dl>
+            <p class="panel-note">Pay at the reception. Please arrive 15 minutes early and carry a photo ID.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="appointments">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>My appointments</h2>
+          <p>Bookings made on this device. You can cancel any upcoming appointment.</p>
+        </div>
+        <div id="appointmentList" class="appt-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>CityCare Hospital</h2>
+        <p>12 Health Avenue<br>OPD: Monday to Saturday, 9 am – 5 pm</p>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <p>Appointments: +91 98765 43210<br>Email: appointments@citycare.example</p>
+      </div>
+      <div>
+        <h3>Emergency</h3>
+        <p>Casualty is open 24 hours.<br>Ambulance: dial 108</p>
+      </div>
+    </div>
+    <p class="wrap copy">© <span id="year"></span> CityCare Hospital. Student project for demonstration.</p>
+  </footer>
+
+  <dialog id="confirmDialog" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle">Appointment confirmed</h2>
+    <p>Show this reference at the reception desk.</p>
+    <p class="ref" id="dlgRef"></p>
+    <dl id="dlgDetails" class="dlg-details"></dl>
+    <div class="dlg-actions">
+      <button class="btn" id="dlgClose">Done</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
